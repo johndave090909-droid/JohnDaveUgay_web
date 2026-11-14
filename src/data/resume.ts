@@ -11,12 +11,12 @@ export interface ResumeRole {
 }
 
 export const resume = {
-  headline: 'Supply Chain Management student · Builds operations software with AI',
+  headline: 'Business Management student (Supply Chain, Operations & Analytics) · Builds operations software with AI',
   profile:
     'Supply chain student who builds the software a 90-person culinary department runs on. I taught myself full-stack development with AI coding tools and shipped production systems for labor reporting, cost forecasting, scheduling and food-cost analysis. Seeking a Spring/Summer 2027 internship in supply chain analytics, operations technology or applied AI.',
   education: {
     school: 'Brigham Young University–Hawaii',
-    degree: 'B.S. Supply Chain Management, minor in Information Technology',
+    degree: 'B.S. Business Management (Supply Chain, Operations & Analytics), minor in Information Technology',
     dates: 'Expected Dec 2027',
     gpa: 'GPA 3.9 / 4.0',
     coursework:
@@ -38,7 +38,6 @@ export const resume = {
         'Helped plan how to eliminate a hidden food-cost variance after an AI-assisted scan found costing errors on 198 of 203 recipe-card ingredients (a 3.5% net gap hiding a 28% line-level variance); explained it to managers, the Culinary Director and R&D.',
         'Automated the weekly labor report. Every Monday it merges guest counts (Power BI) and timesheets (UKG) for ~6,500 guests and ~1,650 labor hours, checks the data and emails labor cost per guest against target to leadership.',
         'Built a seasonal labor-cost forecast back-tested at 4.5% mean error. A headcount-based method I designed cut the payroll estimate gap from −29% to +4.7%.',
-        'Built an Excel/VBA + Python auto-scheduler that raised shift coverage from 31.7% to ~75% (maximum possible 76.1%) across 77 positions and ~51 student workers, within the 19-hour weekly limit.',
         'Automated the daily KPI scorecard (31 measurables) and live guest counts (every 5 minutes, on 4 screens) by parsing PDF reports, with alerts when formats change or data goes stale. Synced 93 staff profiles from Google Sheets and secured 17 permission roles.',
       ],
     },

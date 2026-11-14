@@ -6,7 +6,7 @@ import { Button, ButtonRow, Container, PageIntro, Reading, Section } from '../co
 const facts: { label: string; value: string }[] = [
   { label: 'Based in', value: `${profile.location} · ${profile.timezone}` },
   { label: 'From', value: profile.origin },
-  { label: 'Studying', value: 'B.S. Supply Chain Management, IT minor · BYU–Hawaii · graduating Dec 2027 · GPA 3.9' },
+  { label: 'Studying', value: 'B.S. Business Management (Supply Chain, Operations & Analytics), IT minor · BYU–Hawaii · graduating Dec 2027 · GPA 3.9' },
   { label: 'Working', value: 'Head of Operations Intelligence · Polynesian Cultural Center, Culinary' },
   { label: 'Studio', value: 'NathanWORKS, a small web and automation studio' },
   { label: 'Languages', value: profile.languages },
@@ -49,7 +49,8 @@ export const AboutView: React.FC = () => (
           maintain, and I am the department’s Head of Operations Intelligence.
         </p>
         <p>
-          I study Supply Chain Management with a minor in Information Technology (GPA 3.9, graduating December 2027).
+          I study Business Management, concentrating in Supply Chain, Operations &amp; Analytics, with a minor in
+          Information Technology (GPA 3.9, graduating December 2027).
           The degree is the point. I want to understand the warehouse delivery schedule and the payroll report well
           enough to fix both, not just write the code.
         </p>

@@ -1,6 +1,6 @@
 # John Dave Ugay – portfolio
 
-The landing page (`#/`) is the GPU particle portrait with a short introduction and a menu into every page. The
+The landing page (`#/`) is a black-and-white studio portrait with a short introduction and a menu into every page. The
 portrait appears there and nowhere else. About, Projects, Recommendations, Case studies, Resume, How I work and
 Contact are each a plain page of their own, built for reading: a sticky header with every page (a Menu button on
 narrower screens), one centred reading column, and previous/next links at the bottom. Projects and case studies
@@ -24,16 +24,18 @@ Everything a visitor reads lives in `src/data/` (the About page copy is in `src/
 | File | What |
 |---|---|
 | `profile.ts` | Name, tagline, email, and the links on the **Contact** page. A link with `url: ''` stays hidden until it has a URL. |
-| `projects.ts` | Project cards, in this order, each opening its own page. Drop a screenshot in `public/projects/` and set `image: { src, alt, position? }` to replace the generated thumbnail; it also shows on the project's page. Add `video` (an `.mp4` in the same folder) to play a muted clip on the project's page, with `src` as its still. Mark a link `live: true` when it goes to a working site or the work in use: the card gets a "Live" tag and the Contact page lists it under "See my work live". |
+| `projects.ts` | Project cards, each opening its own page. The Projects page is a timeline: cards are grouped by the year they started (the first year in `year`, so `'2025 – now'` counts as 2025), oldest year first, and keep this file's order within a year. Drop a screenshot in `public/projects/` and set `image: { src, alt, position? }` to replace the generated thumbnail; it also shows on the project's page. Add `video` (an `.mp4` in the same folder) to play a muted clip on the project's page, with `src` as its still. Mark a link `live: true` when it goes to a working site or the work in use: the card gets a "Live" tag and the Contact page lists it under "See my work live". |
 | `caseStudies.ts` | Long-form write-ups. Each one lists the project ids it belongs to. |
 | `resume.ts` | The on-page resume. Keep it in step with the PDF in `public/resume/`. |
 | `howIWork.ts` | The six principles and the toolkit. |
-| `recommendations.ts` | Empty list = "coming soon" note with an email button. Add entries to show quotes. |
+| `reel.ts` | The featured Facebook reel, on the landing page and the Recommendations page: its link, label, title, caption and cover (a frame from the reel in `public/reel/`). Facebook's player loads only when a visitor opens it. `#/reel` opens the landing page with the reel playing; `#/recommendations/reel` jumps to it on the Recommendations page. |
+| `recommendations.ts` | Written recommendations, shown under the reel. Empty list = "coming soon" note with an email button. Add entries to show quotes. |
 
-The portrait is `public/portrait.jpg`. The dot cloud follows its brightness, so a photo with a dark or
-transparent background reads best. Tuning knobs (dot size, brightness, how far the cursor scatters the
-dots) are the constants at the top of `src/lib/imageParticles.ts`. On desktop the figure centres itself in the
-space right of the landing text (`clearLeft` in `BackgroundCanvas.tsx`).
+The landing portrait is `public/portrait-photo.webp`: a cut-out photo with a transparent background, placed on a
+charcoal studio backdrop drawn in CSS (backdrop, light behind the head, vignette and grain are the `.portrait-*` rules
+in `src/index.css`). Any square cut-out can replace it. On desktop the figure centres itself in the space right of
+the landing text and runs off the bottom of the screen; on phones the head and shoulders fill the top of the screen.
+`public/portrait.jpg` is still the link-preview image (`og:image` in `index.html`).
 
 URLs are hash routes, so every page and item is linkable: `#/projects/command-center` and
 `#/case-studies/recipe-audit` open that project or case study, `#/resume` opens the resume, `#/` the portrait.
@@ -45,7 +47,8 @@ src/
   App.tsx                 routes: landing page or header + page + footer
   components/
     Landing.tsx           the portrait page: intro and the menu into every page
-    BackgroundCanvas.tsx  three.js renderer, fluid sim + particle portrait (landing page only)
+    PortraitPhoto.tsx     the studio portrait behind the landing page
+    BackgroundCanvas.tsx  old three.js particle portrait (no longer used)
     SiteHeader.tsx        sticky header, page links, Menu on narrower screens
     SiteFooter.tsx        previous/next page, contact, back to top
     Brand.tsx             monogram and name, links home
@@ -54,7 +57,7 @@ src/
   views/                  one component per page; Projects and Case studies also hold their detail pages
   lib/
     hashRoute.ts          #/page/item routing, the page list and its order
-    fluid.ts              GPU fluid simulation (cursor wake)
-    imageParticles.ts     portrait -> dots
+    fluid.ts              GPU fluid simulation for the old particle portrait (no longer used)
+    imageParticles.ts     portrait -> dots for the old particle portrait (no longer used)
   data/                   content
 ```

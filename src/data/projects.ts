@@ -1,4 +1,5 @@
-// Projects on the Projects page, in this order; each one also gets a page of its own.
+// Projects on the Projects page, each with a page of its own. The page is a timeline: projects are grouped by the
+// year they started (the first year in `year`), oldest year first, and keep the order of this list within a year.
 // To add a screenshot, drop a file in public/projects/ and set `image: { src: '/projects/<file>', alt: '...' }`.
 // For a clip, add `video: '/projects/<file>.mp4'` too; `src` is then its still.
 
@@ -53,6 +54,9 @@ export const PROJECT_TAGS: { id: ProjectTag | 'all'; label: string }[] = [
 ];
 
 export const tagLabel = (t: ProjectTag) => PROJECT_TAGS.find((x) => x.id === t)?.label ?? t;
+
+/** The year a project started: the first year in `year`, so '2025 – now' counts as 2025. */
+export const startYear = (p: Project): number => Number(p.year.match(/\d{4}/)?.[0] ?? 0);
 
 export const projects: Project[] = [
   {
@@ -431,3 +435,6 @@ export const projects: Project[] = [
     highlights: ['Detection only; nothing is blocked.', 'IoT devices brought into scope through a mobile hotspot.'],
   },
 ];
+
+/** Every project in timeline order: oldest start year first, list order within a year (the sort is stable). */
+export const timeline: Project[] = [...projects].sort((a, b) => startYear(a) - startYear(b));

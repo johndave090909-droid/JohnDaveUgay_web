@@ -1,5 +1,14 @@
 import React from 'react';
-import { PROJECT_TAGS, projects, tagLabel, type Project, type ProjectImage, type ProjectTag } from '../data/projects';
+import {
+  PROJECT_TAGS,
+  projects,
+  startYear,
+  tagLabel,
+  timeline,
+  type Project,
+  type ProjectImage,
+  type ProjectTag,
+} from '../data/projects';
 import { caseStudies } from '../data/caseStudies';
 import { profile } from '../data/profile';
 import { hrefFor } from '../lib/hashRoute';
@@ -21,14 +30,26 @@ import {
 export type Filter = 'all' | ProjectTag;
 
 export const filterProjects = (filter: Filter) =>
-  filter === 'all' ? projects : projects.filter((p) => p.tags.includes(filter));
+  filter === 'all' ? timeline : timeline.filter((p) => p.tags.includes(filter));
+
+/** Projects grouped by the year they started, oldest year first. */
+function byYear(list: Project[]): { year: number; items: Project[] }[] {
+  const groups: { year: number; items: Project[] }[] = [];
+  for (const p of list) {
+    const year = startYear(p);
+    const last = groups[groups.length - 1];
+    if (last && last.year === year) last.items.push(p);
+    else groups.push({ year, items: [p] });
+  }
+  return groups;
+}
 
 interface ProjectsViewProps {
   filter: Filter;
   setFilter: (f: Filter) => void;
 }
 
-/** Every project as a card. A card opens the project's own page. */
+/** Every project as a card on a timeline, one stop per year, oldest first. A card opens the project's own page. */
 export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter }) => {
   const list = filterProjects(filter);
 
@@ -38,7 +59,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
         <PageIntro
           eyebrow="02 · Projects"
           title="Projects"
-          lead="Things I have built at work, for clients and to learn. Choose one to read the details."
+          lead="Things I have built at work, for clients and to learn, year by year from the first. Choose one to read the details."
         />
       </div>
 
@@ -71,13 +92,35 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
         </p>
       </div>
 
-      <ul className="m-0 mt-[20px] p-0 list-none grid gap-[20px] sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((p) => (
-          <li key={p.id}>
-            <ProjectCard p={p} />
+      <ol className="timeline m-0 mt-[36px] list-none" aria-label="Projects by year">
+        {byYear(list).map(({ year, items }) => (
+          <li
+            key={year}
+            className="grid lg:grid-cols-[120px_minmax(0,1fr)] gap-x-[28px] pb-[56px] last:pb-[8px]"
+          >
+            <div>
+              <div className="lg:sticky lg:top-[96px] flex flex-wrap lg:flex-col items-baseline lg:items-start gap-x-[16px] gap-y-[8px]">
+                <div className="flex items-center gap-[16px]">
+                  <span className="timeline-dot" aria-hidden="true" />
+                  <h2 className="m-0 text-[32px] sm:text-[36px] leading-none font-semibold text-white tracking-[-0.01em]">
+                    {year}
+                  </h2>
+                </div>
+                <p className="m-0 lg:pl-[31px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                  {items.length} {items.length === 1 ? 'project' : 'projects'}
+                </p>
+              </div>
+            </div>
+            <ul className="m-0 mt-[22px] lg:mt-0 pl-[31px] lg:pl-0 list-none grid gap-[20px] sm:grid-cols-2 xl:grid-cols-3">
+              {items.map((p) => (
+                <li key={p.id}>
+                  <ProjectCard p={p} />
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
-      </ul>
+      </ol>
 
       <Note className="mt-[48px] max-w-[760px]">
         <h2 className="m-0 text-[19px] font-semibold text-white">About the code</h2>
@@ -116,7 +159,7 @@ const ProjectCard: React.FC<{ p: Project }> = ({ p }) => (
           </span>
         )}
       </p>
-      <h2 className="mt-[6px] mb-0 text-[20px] leading-[1.3] font-semibold text-white">{p.title}</h2>
+      <h3 className="mt-[6px] mb-0 text-[20px] leading-[1.3] font-semibold text-white">{p.title}</h3>
       <p className="mt-[10px] mb-0 text-[15.5px] leading-[1.6] text-[#cfcfcf] line-clamp-3">{p.summary}</p>
       <span className="mt-auto pt-[16px] inline-flex items-center gap-[6px] text-[15px] font-medium text-[var(--accent)]">
         Read more
@@ -157,9 +200,10 @@ const Media: React.FC<{ image: ProjectImage }> = ({ image }) => {
 /** One project on its own page: what it is, the highlights, what it is built with, and where to see more. */
 export const ProjectDetail: React.FC<{ project: Project }> = ({ project: p }) => {
   const cs = p.caseStudy ? caseStudies.find((c) => c.id === p.caseStudy) : undefined;
-  const i = projects.findIndex((x) => x.id === p.id);
-  const prev = projects[i - 1];
-  const next = projects[i + 1];
+  // Previous and next follow the timeline, the same order as the Projects page
+  const i = timeline.findIndex((x) => x.id === p.id);
+  const prev = timeline[i - 1];
+  const next = timeline[i + 1];
 
   return (
     <Container>
