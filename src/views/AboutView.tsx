@@ -3,12 +3,27 @@ import { profile } from '../data/profile';
 import { hrefFor } from '../lib/hashRoute';
 import { Button, ButtonRow, Container, PageIntro, Reading, Section } from '../components/ui';
 
-const facts: { label: string; value: string }[] = [
+const facts: { label: string; value: React.ReactNode }[] = [
   { label: 'Based in', value: `${profile.location} · ${profile.timezone}` },
   { label: 'From', value: profile.origin },
   { label: 'Studying', value: 'B.S. Business Management (Supply Chain, Operations & Analytics), IT minor · BYU–Hawaii · graduating Dec 2027 · GPA 3.9' },
   { label: 'Working', value: 'Head of Operations Intelligence · Polynesian Cultural Center, Culinary' },
-  { label: 'Studio', value: 'NathanWORKS, a small web and automation studio' },
+  {
+    label: 'Web projects',
+    value: (
+      <>
+        <a
+          href="https://jdworks.web.app"
+          target="_blank"
+          rel="noreferrer"
+          className="py-[10px] text-[var(--accent)] underline underline-offset-[4px]"
+        >
+          JD Works
+        </a>
+        , a showcase of websites and automations I have built
+      </>
+    ),
+  },
   { label: 'Languages', value: profile.languages },
   { label: 'Status', value: profile.availability },
 ];
@@ -55,9 +70,9 @@ export const AboutView: React.FC = () => (
           enough to fix both, not just write the code.
         </p>
         <p>
-          On the side I run NathanWORKS, a small web and automation studio, and I build things to learn: a voice
-          assistant that runs entirely on my own desk, a prompt-to-3D furniture generator, satellite imagery pipelines
-          over Philippine coastlines, motion graphics written as code.
+          I share my web projects at JD Works, and I build things to learn: a voice assistant that runs entirely on my
+          own desk, a prompt-to-3D furniture generator, satellite imagery pipelines over Philippine coastlines, motion
+          graphics written as code.
         </p>
         <p>
           Before university I spent two years as a volunteer missionary in Vanuatu and Quezon City, running inventory and
@@ -71,18 +86,14 @@ export const AboutView: React.FC = () => (
       <Reading>
         <ul>
           <li>Shipping the next Culinary Command Center modules at PCC.</li>
-          <li>Applying for Spring/Summer 2027 internships in supply chain analytics, operations technology and applied AI.</li>
-          <li>Client work through NathanWORKS.</li>
+          <li>Finishing my degree at BYU–Hawaii, graduating December 2027.</li>
         </ul>
       </Reading>
     </Section>
 
-    <Section title="What I’m looking for">
+    <Section title="Get in touch">
       <Reading>
-        <p>
-          A Spring/Summer 2027 internship where the software and the operation are the same problem. Asia-Pacific, the
-          US, or remote.
-        </p>
+        <p>I reply to anything about operations, software or the Philippines.</p>
       </Reading>
       <ButtonRow className="mt-[24px]">
         <Button href={`mailto:${profile.email}`}>Email me</Button>

@@ -13,7 +13,7 @@ export interface ResumeRole {
 export const resume = {
   headline: 'Business Management student (Supply Chain, Operations & Analytics) · Builds operations software with AI',
   profile:
-    'Supply chain student who builds the software a 90-person culinary department runs on. I taught myself full-stack development with AI coding tools and shipped production systems for labor reporting, cost forecasting, scheduling and food-cost analysis. Seeking a Spring/Summer 2027 internship in supply chain analytics, operations technology or applied AI.',
+    'Supply chain student who builds the software a 90-person culinary department runs on. I taught myself full-stack development with AI coding tools and shipped production systems for labor reporting, cost forecasting, scheduling and food-cost analysis.',
   education: {
     school: 'Brigham Young University–Hawaii',
     degree: 'B.S. Business Management (Supply Chain, Operations & Analytics), minor in Information Technology',
@@ -42,12 +42,12 @@ export const resume = {
       ],
     },
     {
-      org: 'NathanWORKS (freelance web & automation studio)',
+      org: 'Independent web projects (JD Works)',
       place: 'Remote',
-      title: 'Founder',
+      title: 'Web developer',
       dates: 'Mar 2026 – Present',
       bullets: [
-        'Built and shipped client systems: a fleet and booking console for a car-rental company in the Philippines (prevents double bookings, syncs to Google Sheets), a self-editable photographer’s website and a wedding RSVP site.',
+        'Built and shipped a fleet and booking console for a car-rental company in the Philippines (prevents double bookings, syncs to Google Sheets), a self-editable photographer’s website and a wedding RSVP site.',
       ],
     },
     {

@@ -64,7 +64,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
         <PageIntro
           eyebrow="02 · Projects"
           title="Projects"
-          lead="Things I have built at work, for clients and to learn. Start with these three, or browse everything below."
+          lead="Things I have built at work, for other people and to learn. Start with these three, or browse everything below."
         />
       </div>
 

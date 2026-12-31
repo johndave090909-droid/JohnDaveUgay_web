@@ -23,7 +23,7 @@ export interface Page {
 
 // The landing page (#/) shows the portrait; every page below is a plain page of its own.
 export const PAGES: Page[] = [
-  { id: 'about', label: 'About', num: '01', blurb: 'Who you would be hiring, and what I am looking for', primary: true },
+  { id: 'about', label: 'About', num: '01', blurb: 'Who I am, and what I am doing now', primary: true },
   { id: 'projects', label: 'Projects', num: '02', blurb: 'What I could build for you, shown in work already in use', primary: true },
   { id: 'recommendations', label: 'Recommendations', num: '03', blurb: 'What it is like to have me on your team', primary: true },
   { id: 'case-studies', label: 'Case studies', num: '04', blurb: 'How I would take on a problem of yours, start to finish' },

@@ -18,10 +18,9 @@ export const profile = {
   timezone: 'HST (UTC−10)',
   origin: 'Philippines',
   email: 'johndave090909@gmail.com',
-  availability: 'Your intern for Spring/Summer 2027',
+  availability: 'Graduating December 2027',
   school: 'BYU–Hawaii · B.S. Business Management (Supply Chain, Operations & Analytics), IT minor · Dec 2027',
   work: 'Polynesian Cultural Center, Culinary · Head of Operations Intelligence',
-  studio: 'NathanWORKS · web & automation studio',
   languages: 'English, Tagalog, Cebuano, Surigaonon, Bislama',
 };
 
@@ -55,11 +54,11 @@ export const links: WebLink[] = [
     note: 'Fastest way to reach me.',
   },
   {
-    id: 'nathanworks',
-    label: 'NathanWORKS',
-    url: 'https://nathan-works.web.app',
-    handle: 'nathan-works.web.app',
-    note: 'My web and automation studio.',
+    id: 'jdworks',
+    label: 'JD Works',
+    url: 'https://jdworks.web.app',
+    handle: 'jdworks.web.app',
+    note: 'A showcase of my web projects.',
   },
 ];
 // Live sites and work in use are not listed here: the Contact page collects every project link marked
