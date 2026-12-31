@@ -1,5 +1,5 @@
 import React from 'react';
-import { scrollToId } from '../lib/hashRoute';
+import { returnToPlace, scrollToId } from '../lib/hashRoute';
 
 /** "Opens elsewhere" arrow. The variation selector keeps Windows from drawing it as a coloured emoji. */
 export const EXT = '↗︎';
@@ -154,11 +154,14 @@ export const OnThisPage: React.FC<{ items: { id: string; label: string }[] }> = 
   </nav>
 );
 
-/** A back link at the top of a detail page. */
+/** A back link at the top of a detail page. It returns to the same place in the list the visitor left. */
 export const BackLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a
     href={href}
-    className="group inline-flex items-center gap-[8px] mt-[32px] sm:mt-[44px] text-[15px] text-[var(--muted)] no-underline hover:text-white"
+    onClick={(e) => {
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey) returnToPlace();
+    }}
+    className="group inline-flex items-center min-h-[44px] gap-[8px] mt-[22px] sm:mt-[34px] text-[15px] text-[var(--muted)] no-underline hover:text-white"
   >
     <span aria-hidden="true" className="transition-transform group-hover:-translate-x-[3px]">
       ←

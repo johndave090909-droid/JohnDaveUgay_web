@@ -308,17 +308,21 @@ export const projects: Project[] = [
     id: 'taste-polynesia',
     code: 'TPM',
     title: 'Taste Polynesia digital menu',
-    kicker: 'React · WebCodecs /\nGemini · 3D',
+    kicker: 'React · WebCodecs /\nGemini',
     org: 'Polynesian Cultural Center',
     year: '2026',
     tags: ['web', 'ai', 'motion'],
-    stack: ['React', 'WebCodecs', 'Gemini API', 'ComfyUI', 'TRELLIS.2', 'model-viewer'],
-    stat: '10 3D dishes',
+    stack: ['React', 'WebCodecs', 'Gemini API'],
+    image: {
+      src: '/projects/taste-polynesia.webp',
+      alt: 'Taste Polynesia website: the headline “A culinary expression of culture, craft, and place” over a table of plated dishes, with links to the food, the apprenticeship and booking',
+      position: 'center top',
+    },
     summary:
-      'Annotated “exploded view” dish videos for a digital menu, a browser-based video editor so staff can produce them, and a photo-to-3D pipeline that produced 10 web-ready 3D dish models in a pilot.',
+      'A browser-based video editor for the Taste Polynesia digital menu, built so staff can cut and annotate dish videos themselves.',
     highlights: [
       'Video is cut and annotated in the browser with WebCodecs; no desktop editor needed.',
-      'Photo-to-3D pipeline built on ComfyUI and TRELLIS.2, exported for the web.',
+      'In progress: annotated “exploded view” dish videos. None are published yet.',
     ],
     links: [{ label: 'Live site', url: 'https://pccculinary.com/taste-polynesia', live: true }],
   },
@@ -327,13 +331,13 @@ export const projects: Project[] = [
     code: 'FLT',
     title: 'Fleet & booking console',
     kicker: 'Client work /\nNathanWORKS',
-    org: 'Car-rental company, Iligan City, Philippines',
+    org: 'Car-rental company, Philippines',
     year: '2026',
     tags: ['web', 'ops'],
     stack: ['TypeScript', 'React', 'Google Sheets sync'],
     stat: '0 double bookings',
     summary:
-      'A booking and fleet console for a car-rental company in Iligan City. It prevents double bookings and syncs to the Google Sheet the owner already runs the business from, so nothing had to change on their side.',
+      'A booking and fleet console for a car-rental company. It prevents double bookings and syncs to the Google Sheet the owner already runs the business from, so nothing had to change on their side.',
     highlights: ['Scoped, built and handed over end to end.', 'Google Sheets stays the system of record the owner knows.'],
   },
   {
@@ -435,6 +439,10 @@ export const projects: Project[] = [
     highlights: ['Detection only; nothing is blocked.', 'IoT devices brought into scope through a mobile hotspot.'],
   },
 ];
+
+/** The projects shown large at the top of the Projects page, in this order. They stay in the timeline too. */
+const FEATURED = ['command-center', 'recipe-audit', 'taste-polynesia'];
+export const featured: Project[] = FEATURED.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 
 /** Every project in timeline order: oldest start year first, list order within a year (the sort is stable). */
 export const timeline: Project[] = [...projects].sort((a, b) => startYear(a) - startYear(b));

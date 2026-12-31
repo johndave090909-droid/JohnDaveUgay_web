@@ -121,6 +121,13 @@
   );
 }
 
+/* On short screens the menu runs past the bottom and fades out there, behind the "More pages" button. When everything fits, or
+   at the end of the scroll, only the column's bottom padding is under the fade. */
+.landing-scroll {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 48px);
+  mask-image: linear-gradient(to top, transparent 0, #000 48px);
+}
+
 /* ---------- Landing portrait (studio photograph) ---------- */
 
 /* A low-key studio portrait: charcoal backdrop, a soft light behind the head, black-and-white photo, vignette and

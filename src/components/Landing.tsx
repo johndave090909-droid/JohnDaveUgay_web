@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import { REEL_HASH } from '../data/reel';
 import { PAGES, hrefFor, useMediaQuery } from '../lib/hashRoute';
@@ -37,11 +37,11 @@ const PageMenu: React.FC = () => {
   const primary = PAGES.filter((p) => p.primary);
   const secondary = PAGES.filter((p) => !p.primary);
   return (
-    <nav aria-label="Pages" className="mt-[36px]">
+    <nav aria-label="Pages" className="mt-[36px] [@media(max-height:820px)]:min-[761px]:mt-[24px]">
       <ul className="m-0 p-0 list-none border-t border-white/15">
         {primary.map((p) => (
           <li key={p.id} className="border-b border-white/15">
-            <a href={hrefFor(p.id)} className="group flex items-center gap-[18px] py-[16px] no-underline">
+            <a href={hrefFor(p.id)} className="group flex items-center gap-[18px] py-[16px] [@media(max-height:820px)]:min-[761px]:py-[10px] no-underline">
               <span className="font-mono text-[12px] text-[var(--muted)] w-[22px] shrink-0">{p.num}</span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[22px] font-medium leading-[1.25] text-white">{p.label}</span>
@@ -57,13 +57,13 @@ const PageMenu: React.FC = () => {
           </li>
         ))}
       </ul>
-      <p className="mt-[26px] mb-[6px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">More</p>
+      <p className="mt-[26px] [@media(max-height:820px)]:min-[761px]:mt-[16px] mb-[6px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">More</p>
       <ul className="m-0 p-0 list-none grid grid-cols-2 gap-x-[24px]">
         {secondary.map((p) => (
           <li key={p.id}>
             <a
               href={hrefFor(p.id)}
-              className="group flex items-center justify-between gap-[10px] py-[11px] border-b border-white/10 text-[16.5px] text-[#dedede] no-underline hover:text-white"
+              className="group flex items-center justify-between gap-[10px] py-[11px] [@media(max-height:820px)]:min-[761px]:py-[7px] border-b border-white/10 text-[16.5px] text-[#dedede] no-underline hover:text-white"
             >
               {p.label}
               <span aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-[3px]">
@@ -77,14 +77,55 @@ const PageMenu: React.FC = () => {
   );
 };
 
-const EmailButton: React.FC = () => (
-  <a
-    href={mail}
-    className="inline-flex items-center justify-center min-h-[44px] px-[18px] rounded-full border border-white/30 bg-black/40 text-[15px] font-medium text-white no-underline hover:border-white transition-colors"
-  >
-    Email me
-  </a>
+const topButton =
+  'inline-flex items-center justify-center min-h-[44px] px-[18px] rounded-full border text-[15px] font-medium no-underline transition-colors';
+
+/** The two things an employer comes for, always in reach at the top of the screen. */
+const TopActions: React.FC = () => (
+  <div className="flex items-center gap-[10px]">
+    <a href={hrefFor('resume')} className={`${topButton} border-white/30 bg-black/40 text-white hover:border-white`}>
+      Resume
+    </a>
+    <a href={mail} className={`${topButton} border-white bg-white text-black hover:bg-[#dedede]`}>
+      Email me
+    </a>
+  </div>
 );
+
+/** On short screens part of the menu sits below the fold. This says so, and scrolls to it; it goes once that shows. */
+const MoreBelow: React.FC<{ columnRef: React.RefObject<HTMLDivElement | null> }> = ({ columnRef }) => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = columnRef.current;
+    if (!el) return;
+    const update = () => setShow(el.scrollHeight - el.clientHeight - el.scrollTop > 48);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    el.addEventListener('scroll', update, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', update);
+    };
+  }, [columnRef]);
+  if (!show) return null;
+  return (
+    <div className="absolute bottom-[10px] left-0 z-[11] w-[min(620px,54vw)] px-[clamp(24px,4vw,56px)] flex justify-end pointer-events-none">
+      <button
+        type="button"
+        onClick={() => {
+          const el = columnRef.current;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el?.scrollTo({ top: el.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+        }}
+        className="pointer-events-auto min-h-[34px] px-[14px] rounded-full border border-white/25 bg-[#161616] text-[14px] text-white cursor-pointer hover:border-white transition-colors"
+      >
+        More pages <span aria-hidden="true" className="text-[var(--accent)]">↓</span>
+      </button>
+    </div>
+  );
+};
 
 /**
  * The first page: the studio portrait, a short introduction, the featured reel and the way into every page.
@@ -92,6 +133,7 @@ const EmailButton: React.FC = () => (
  */
 export const Landing: React.FC = () => {
   const isMobile = useMediaQuery('(max-width: 760px)');
+  const columnRef = useRef<HTMLDivElement | null>(null);
   // Room for the reel card beside the portrait; smaller desktop windows get the compact pill
   const roomForCard = useMediaQuery('(min-width: 1100px) and (min-height: 640px)');
   const reelState = useReel(REEL_HASH);
@@ -109,7 +151,7 @@ export const Landing: React.FC = () => {
           <div className="fixed inset-x-0 top-0 z-20 h-[96px] bg-gradient-to-b from-[#121212]/90 to-transparent pointer-events-none" aria-hidden="true" />
           <header className="fixed inset-x-0 top-0 z-30 h-[72px] px-5 flex items-center justify-between">
             <Brand compact />
-            <EmailButton />
+            <TopActions />
           </header>
           <div className="fixed inset-0 z-10 overflow-y-auto overscroll-y-contain no-scrollbar">
             {/* The portrait shows through this gap; the panel scrolls up over it */}
@@ -127,14 +169,15 @@ export const Landing: React.FC = () => {
           <div className="landing-shade absolute inset-y-0 left-0 z-[1] w-[min(860px,72vw)] pointer-events-none" aria-hidden="true" />
           <header className="absolute inset-x-0 top-0 z-20 h-[88px] px-[clamp(24px,4vw,56px)] flex items-center justify-between">
             <Brand compact />
-            <EmailButton />
+            <TopActions />
           </header>
-          <div className="absolute inset-y-0 left-0 z-10 w-[min(620px,54vw)] overflow-y-auto no-scrollbar">
-            <div className="min-h-full flex flex-col justify-center px-[clamp(24px,4vw,56px)] pt-[104px] pb-[40px]">
+          <div ref={columnRef} className="landing-scroll absolute inset-y-0 left-0 z-10 w-[min(620px,54vw)] overflow-y-auto no-scrollbar">
+            <div className="min-h-full flex flex-col justify-center px-[clamp(24px,4vw,56px)] pt-[104px] pb-[48px] [@media(max-height:820px)]:min-[761px]:pt-[88px]">
               <Intro />
               <PageMenu />
             </div>
           </div>
+          <MoreBelow columnRef={columnRef} />
           <div className="absolute right-[clamp(24px,4vw,56px)] bottom-[28px] z-10 flex pointer-events-none">
             {roomForCard ? (
               <ReelCard {...trigger} onOpen={() => reelState.show('card')} />

@@ -40,7 +40,7 @@ export const LinksView: React.FC = () => {
           </LinkList>
           <p className="mt-[14px] mb-0 text-[15px] text-[var(--muted)]">
             The rest are internal tools or run on my own machine.{' '}
-            <a href={hrefFor('projects')} className="text-[var(--accent)] underline underline-offset-[4px]">
+            <a href={hrefFor('projects')} className="py-[10px] text-[var(--accent)] underline underline-offset-[4px]">
               Read about every project
             </a>
             .

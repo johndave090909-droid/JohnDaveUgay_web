@@ -2,6 +2,7 @@ import React from 'react';
 import { caseStudies, type CaseStudy } from '../data/caseStudies';
 import { projects } from '../data/projects';
 import { hrefFor } from '../lib/hashRoute';
+import { ContactCta } from '../components/ContactCta';
 import { BackLink, Chips, Container, Eyebrow, LinkList, LinkRow, PageIntro, PrevNext, Reading, Section } from '../components/ui';
 
 /** Every case study as a card with its headline number. */
@@ -124,6 +125,8 @@ export const CaseStudyDetail: React.FC<{ cs: CaseStudy }> = ({ cs }) => {
           </LinkList>
         </Section>
       )}
+
+      <ContactCta about={cs.title} noun="work" />
 
       <PrevNext
         noun="case study"

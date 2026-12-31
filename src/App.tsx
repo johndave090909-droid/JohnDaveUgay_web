@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Landing } from './components/Landing';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
@@ -13,8 +13,15 @@ import { CaseStudiesView, CaseStudyDetail } from './views/CaseStudiesView';
 import { ResumeView } from './views/ResumeView';
 import { HowIWorkView } from './views/HowIWorkView';
 import { LinksView } from './views/LinksView';
+import { NotFoundView } from './views/NotFoundView';
+
+/** An address that matches no page, or a project or case study that does not exist. */
+const isMissing = (route: Route) =>
+  route.page === 'not-found' ||
+  (!!route.item && (route.page === 'projects' || route.page === 'case-studies') && !isDetail(route));
 
 function PageView({ route, filter, setFilter }: { route: Route; filter: Filter; setFilter: (f: Filter) => void }) {
+  if (isMissing(route)) return <NotFoundView />;
   switch (route.page) {
     case 'projects': {
       const p = route.item ? projects.find((x) => x.id === route.item) : undefined;
@@ -44,6 +51,7 @@ const isDetail = (route: Route) =>
 
 /** Tab title for a route: the page, and the project or case study when one is open. */
 function titleFor(route: Route): string {
+  if (isMissing(route)) return `Page not found · ${profile.name}`;
   if (route.page === 'home') return `${profile.name} · Portfolio`;
   const page = pageById(route.page)?.label ?? '';
   const item =
@@ -61,7 +69,7 @@ export default function App() {
   const home = route.page === 'home';
 
   // The landing page is a single fixed screen; every other page scrolls normally
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('landing', home);
   }, [home]);
 
@@ -69,9 +77,14 @@ export default function App() {
     document.title = titleFor(route);
   }, [route]);
 
-  // A new page opens at its top. A recommendation link opens its page at that recommendation.
-  useEffect(() => {
+  // A new page opens at its top, and going back returns to where the visitor was. A recommendation link opens its page
+  // at that recommendation. (After the effect above: the landing page's fixed screen has to be released first.)
+  useLayoutEffect(() => {
     if (home) return;
+    if (route.returnTo !== undefined) {
+      window.scrollTo(0, route.returnTo);
+      return;
+    }
     if (route.page === 'recommendations' && route.item) {
       const id = `rec-${route.item}`;
       requestAnimationFrame(() => scrollToId(id, false));
@@ -100,7 +113,7 @@ export default function App() {
           <PageView route={route} filter={filter} setFilter={setFilter} />
         </div>
       </main>
-      <SiteFooter current={route.page} pageNav={!isDetail(route)} />
+      <SiteFooter current={route.page} pageNav={!isDetail(route) && !isMissing(route)} />
     </div>
   );
 }

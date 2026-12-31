@@ -47,7 +47,7 @@ export const resume = {
       title: 'Founder',
       dates: 'Mar 2026 – Present',
       bullets: [
-        'Built and shipped client systems: a fleet and booking console for a car-rental company in Iligan City, Philippines (prevents double bookings, syncs to Google Sheets), a self-editable photographer’s website and a wedding RSVP site.',
+        'Built and shipped client systems: a fleet and booking console for a car-rental company in the Philippines (prevents double bookings, syncs to Google Sheets), a self-editable photographer’s website and a wedding RSVP site.',
       ],
     },
     {
@@ -78,7 +78,7 @@ export const resume = {
     'Local AI assistants (Node.js, Python, Ollama, Whisper). A tool-using agent that switches between the Claude API and a local Qwen3 8B model, and an offline voice assistant with a custom-trained wake word.',
     'InteriorGen AI (React, Express, Firebase, Meshy API). Turns a text prompt or a photo into a textured 3D furniture model, with an in-browser viewer, OBJ/FBX/GLB export, Google sign-in and per-user history.',
     'Satellite remote sensing (Python, PyTorch, Google Earth Engine). A Sentinel-2 pipeline with SAM segmentation and 7 Earth Engine scripts mapping seagrass, water and wildfire at Philippine coastal sites.',
-    'Taste Polynesia digital menu (React, WebCodecs, Gemini). Annotated “exploded view” dish videos, a browser video editor for staff, and a photo-to-3D pipeline that produced 10 web-ready 3D dish models.',
+    'Taste Polynesia digital menu (React, WebCodecs, Gemini). A browser-based video editor, built so staff can cut and annotate dish videos themselves.',
     'Network intrusion detection lab (Suricata 8). ~51,000 detection rules plus my own rules and PowerShell tooling.',
   ],
   skills: [

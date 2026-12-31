@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PAGES, hrefFor, type PageId } from '../lib/hashRoute';
 import { Brand } from './Brand';
 
@@ -8,6 +8,7 @@ import { Brand } from './Brand';
  */
 export const SiteHeader: React.FC<{ current: PageId }> = ({ current }) => {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
 
   // Any navigation closes the menu
   useEffect(() => {
@@ -16,15 +17,27 @@ export const SiteHeader: React.FC<{ current: PageId }> = ({ current }) => {
     return () => window.removeEventListener('hashchange', close);
   }, []);
 
-  // While open: Escape closes it, and the page behind does not scroll
+  // While open: Escape closes it, and the page behind does not scroll or take the keyboard. A window widened past
+  // the menu's breakpoint closes it too, or the page would stay locked with no menu in sight.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
     window.addEventListener('keydown', onKey);
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener('change', onWide);
+    const behind = [...document.querySelectorAll<HTMLElement>('#main, footer')];
+    behind.forEach((el) => (el.inert = true));
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+      behind.forEach((el) => (el.inert = false));
       document.body.style.overflow = prev;
     };
   }, [open]);
@@ -57,6 +70,7 @@ export const SiteHeader: React.FC<{ current: PageId }> = ({ current }) => {
           </nav>
   
           <button
+            ref={buttonRef}
             type="button"
             className="min-[1100px]:hidden inline-flex items-center gap-[10px] min-h-[44px] px-[16px] rounded-full border border-[#4a4a4a] font-mono text-[13px] uppercase tracking-[0.08em] text-white bg-transparent cursor-pointer"
             aria-expanded={open}

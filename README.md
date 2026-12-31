@@ -24,7 +24,7 @@ Everything a visitor reads lives in `src/data/` (the About page copy is in `src/
 | File | What |
 |---|---|
 | `profile.ts` | Name, tagline, email, and the links on the **Contact** page. A link with `url: ''` stays hidden until it has a URL. |
-| `projects.ts` | Project cards, each opening its own page. The Projects page is a timeline: cards are grouped by the year they started (the first year in `year`, so `'2025 – now'` counts as 2025), oldest year first, and keep this file's order within a year. Drop a screenshot in `public/projects/` and set `image: { src, alt, position? }` to replace the generated thumbnail; it also shows on the project's page. Add `video` (an `.mp4` in the same folder) to play a muted clip on the project's page, with `src` as its still. Mark a link `live: true` when it goes to a working site or the work in use: the card gets a "Live" tag and the Contact page lists it under "See my work live". |
+| `projects.ts` | Project cards, each opening its own page. The Projects page is a timeline: cards are grouped by the year they started (the first year in `year`, so `'2025 – now'` counts as 2025), oldest year first, and keep this file's order within a year. The large cards above the timeline are the ids in `FEATURED`, at the bottom of the file; each needs an `image`. Drop a screenshot in `public/projects/` and set `image: { src, alt, position? }` to replace the generated thumbnail; it also shows on the project's page. Add `video` (an `.mp4` in the same folder) to play a muted clip on the project's page, with `src` as its still. Mark a link `live: true` when it goes to a working site or the work in use: the card gets a "Live" tag and the Contact page lists it under "See my work live". |
 | `caseStudies.ts` | Long-form write-ups. Each one lists the project ids it belongs to. |
 | `resume.ts` | The on-page resume. Keep it in step with the PDF in `public/resume/`. |
 | `howIWork.ts` | The six principles and the toolkit. |
@@ -35,10 +35,12 @@ The landing portrait is `public/portrait-photo.webp`: a cut-out photo with a tra
 charcoal studio backdrop drawn in CSS (backdrop, light behind the head, vignette and grain are the `.portrait-*` rules
 in `src/index.css`). Any square cut-out can replace it. On desktop the figure centres itself in the space right of
 the landing text and runs off the bottom of the screen; on phones the head and shoulders fill the top of the screen.
-`public/portrait.jpg` is still the link-preview image (`og:image` in `index.html`).
+The picture shown when the site is shared is `public/link-preview.jpg` (1200 × 630; `og:image` in `index.html`, which
+needs the site's full address). `public/portrait.jpg` is only used by the old particle portrait.
 
 URLs are hash routes, so every page and item is linkable: `#/projects/command-center` and
-`#/case-studies/recipe-audit` open that project or case study, `#/resume` opens the resume, `#/` the portrait.
+`#/case-studies/recipe-audit` open that project or case study, `#/resume` opens the resume, `#/` the portrait. An unknown address shows a "not found"
+page. Back returns to the same place on the previous page.
 
 ## Layout
 
@@ -53,6 +55,7 @@ src/
     SiteFooter.tsx        previous/next page, contact, back to top
     Brand.tsx             monogram and name, links home
     Thumb.tsx             generated card thumbnails
+    ContactCta.tsx        "Want to talk about this?" at the end of projects and case studies
     ui.tsx                page intro, sections, reading text, chips, buttons, link rows
   views/                  one component per page; Projects and Case studies also hold their detail pages
   lib/

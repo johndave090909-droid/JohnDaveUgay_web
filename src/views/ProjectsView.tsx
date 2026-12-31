@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   PROJECT_TAGS,
+  featured,
   projects,
   startYear,
   tagLabel,
@@ -12,6 +13,7 @@ import {
 import { caseStudies } from '../data/caseStudies';
 import { profile } from '../data/profile';
 import { hrefFor } from '../lib/hashRoute';
+import { ContactCta } from '../components/ContactCta';
 import { Thumb } from '../components/Thumb';
 import {
   BackLink,
@@ -49,7 +51,10 @@ interface ProjectsViewProps {
   setFilter: (f: Filter) => void;
 }
 
-/** Every project as a card on a timeline, one stop per year, oldest first. A card opens the project's own page. */
+/**
+ * Three featured projects, then every project as a card on a timeline, one stop per year, oldest first. A card opens
+ * the project's own page.
+ */
 export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter }) => {
   const list = filterProjects(filter);
 
@@ -59,11 +64,26 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
         <PageIntro
           eyebrow="02 · Projects"
           title="Projects"
-          lead="Things I have built at work, for clients and to learn, year by year from the first. Choose one to read the details."
+          lead="Things I have built at work, for clients and to learn. Start with these three, or browse everything below."
         />
       </div>
 
-      <div className="mt-[32px]">
+      <section aria-labelledby="featured" className="mt-[40px]">
+        <h2 id="featured" className="mt-0 mb-[18px] text-[24px] sm:text-[26px] leading-[1.25] font-semibold text-white">
+          Start here
+        </h2>
+        <ul className="m-0 p-0 list-none grid gap-[20px] md:grid-cols-2">
+          {featured.map((p, i) => (
+            <li key={p.id} className={i === 0 ? 'md:col-span-2' : undefined}>
+              <FeaturedCard p={p} lead={i === 0} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-[72px]">
+        <h2 className="mt-0 mb-[6px] text-[24px] sm:text-[26px] leading-[1.25] font-semibold text-white">Every project</h2>
+        <p className="mt-0 mb-[22px] text-[16px] text-[#cfcfcf]">Year by year, from the first.</p>
         <p className="m-0 mb-[10px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--muted)]">Show</p>
         <div className="flex flex-wrap gap-[8px]" role="group" aria-label="Filter projects">
           {PROJECT_TAGS.map((t) => {
@@ -128,7 +148,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
           <p>
             I built the Polynesian Cultural Center projects myself. They belong to the PCC, so there is no public
             repository for them. I am happy to walk through the architecture on a call.{' '}
-            <a href={`mailto:${profile.email}`} className="text-[var(--accent)] underline underline-offset-[4px]">
+            <a href={`mailto:${profile.email}`} className="py-[10px] text-[var(--accent)] underline underline-offset-[4px]">
               Email me
             </a>
             .
@@ -136,6 +156,57 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ filter, setFilter })
         </Reading>
       </Note>
     </Container>
+  );
+};
+
+/** A large card: the picture uncovered, the result in figures, and the summary. The first one runs the full width. */
+const FeaturedCard: React.FC<{ p: Project; lead: boolean }> = ({ p, lead }) => {
+  const metric = caseStudies.find((c) => c.id === p.caseStudy)?.metric;
+  return (
+    <a
+      href={hrefFor('projects', p.id)}
+      className={`group flex flex-col h-full rounded-[18px] border border-[#343434] bg-[#101010] overflow-hidden no-underline hover:border-[var(--accent)] transition-colors ${
+        lead ? 'md:flex-row' : ''
+      }`}
+    >
+      {p.image && (
+        <div
+          className={`aspect-[16/9] shrink-0 overflow-hidden bg-[#0a0a0a] border-b border-[var(--line)] ${
+            lead ? 'md:aspect-auto md:w-[56%] md:border-b-0 md:border-r' : ''
+          }`}
+        >
+          <img
+            src={p.image.src}
+            alt=""
+            className="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none"
+            style={{ objectPosition: p.image.position }}
+          />
+        </div>
+      )}
+      <div className={`flex flex-col flex-1 min-w-0 p-[22px] sm:p-[26px] ${lead ? 'md:py-[34px]' : ''}`}>
+        <p className="m-0 text-[14px] text-[var(--muted)]">
+          {p.org} · {p.year}
+        </p>
+        <h3
+          className={`mt-[6px] mb-0 leading-[1.25] font-semibold text-white ${lead ? 'text-[24px] sm:text-[28px]' : 'text-[22px]'}`}
+        >
+          {p.title}
+        </h3>
+        {(metric || p.stat) && (
+          <p className="mt-[14px] mb-0 flex flex-wrap items-baseline gap-x-[10px] gap-y-[2px]">
+            <span className="text-[26px] leading-[1.15] font-semibold text-[var(--accent)]">{metric?.value ?? p.stat}</span>
+            {metric && <span className="text-[15px] leading-[1.45] text-[#cfcfcf]">{metric.label}</span>}
+          </p>
+        )}
+        <p className={`mt-[12px] mb-0 text-[16px] leading-[1.6] text-[#cfcfcf] ${lead ? '' : 'line-clamp-4'}`}>{p.summary}</p>
+        <span className="mt-auto pt-[18px] inline-flex items-center gap-[6px] text-[15.5px] font-medium text-[var(--accent)]">
+          Read more
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-[3px]">
+            →
+          </span>
+        </span>
+      </div>
+    </a>
   );
 };
 
@@ -219,7 +290,7 @@ export const ProjectDetail: React.FC<{ project: Project }> = ({ project: p }) =>
             {p.org} · {p.year}
           </span>
           {p.stat && (
-            <span className="px-[12px] py-[4px] rounded-full border border-[rgba(170,136,255,0.5)]text-[14px] text-[var(--accent-soft)]">
+            <span className="px-[12px] py-[4px] rounded-full border border-[rgba(170,136,255,0.5)] text-[14px] text-[var(--accent-soft)]">
               {p.stat}
             </span>
           )}
@@ -260,6 +331,8 @@ export const ProjectDetail: React.FC<{ project: Project }> = ({ project: p }) =>
           </LinkList>
         </Section>
       )}
+
+      <ContactCta about={p.title} noun="project" />
 
       <PrevNext
         noun="project"

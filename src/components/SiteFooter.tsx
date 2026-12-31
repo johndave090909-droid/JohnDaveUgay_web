@@ -40,14 +40,14 @@ export const SiteFooter: React.FC<{ current: PageId; pageNav?: boolean }> = ({ c
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[16px] text-[15px] text-[var(--muted)]">
           <p className="m-0">
             {profile.name} · {profile.location} ·{' '}
-            <a href={`mailto:${profile.email}`} className="text-white underline decoration-[#555] underline-offset-[4px] hover:decoration-white">
+            <a href={`mailto:${profile.email}`} className="inline-block py-[12px] text-white underline decoration-[#555] underline-offset-[4px] hover:decoration-white">
               {profile.email}
             </a>
           </p>
           <button
             type="button"
             onClick={() => scrollToTop()}
-            className="self-start sm:self-auto bg-transparent border-0 p-0 text-[15px] text-[var(--muted)] cursor-pointer hover:text-white"
+            className="self-start sm:self-auto min-h-[44px] bg-transparent border-0 p-0 text-[15px] text-[var(--muted)] cursor-pointer hover:text-white"
           >
             Back to top ↑
           </button>

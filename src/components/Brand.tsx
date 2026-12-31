@@ -6,7 +6,7 @@ import { hrefFor } from '../lib/hashRoute';
 export const Brand: React.FC<{ compact?: boolean }> = ({ compact }) => (
   <a
     href={hrefFor('home')}
-    className="flex items-center gap-[12px] no-underline shrink-0"
+    className="flex items-center min-h-[44px] gap-[12px] no-underline shrink-0"
     aria-label={`${profile.name}, home`}
   >
     <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
